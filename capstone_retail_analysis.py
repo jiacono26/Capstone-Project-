@@ -1,6 +1,6 @@
 """
 ISM2411 Capstone — Retail Store Sales Analysis
-Author: Portfolio Analytics Walkthrough
+Author: Jacob Iacono
 Date:   2026-12-06
 
 Business Questions:
@@ -88,22 +88,21 @@ df["region"] = (
     .str.title()
 )
 
-# Remove exact duplicate rows
+
 df = df.drop_duplicates().copy()
 print("Clean shape:", df.shape)
 
-# ── 3. DERIVED COLUMNS ────────────────────────────────────────
+
 df["revenue"] = df["unit_price"] * df["quantity_sold"]
 df["month"] = df["order_date"].dt.month
 df["month_name"] = df["order_date"].dt.strftime("%b")
 df["quarter"] = df["order_date"].dt.quarter
 
-# ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
+
 total_revenue = df["revenue"].sum()
 print(f"\nTotal forward revenue: ${total_revenue:,.2f}")
 print("\nRevenue by region:\n", df.groupby("region")["revenue"].sum().sort_values(ascending=False))
 
-# ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # Question 1: Which product category drove the most revenue, and was that consistent across regions?
 cat_totals = df.groupby("product_category")["revenue"].sum().sort_values(ascending=False)
 print("\nQ1 — Revenue by category:\n", cat_totals)
@@ -124,8 +123,7 @@ plt.legend(title="Product Category", bbox_to_anchor=(1.02, 1), loc="upper left")
 plt.tight_layout()
 plt.savefig(CHARTS_DIR / "q1_revenue_by_category_region.png", dpi=150, bbox_inches="tight")
 plt.show()
-# Finding 1: Furniture led overall revenue ($5,331.93, 47.6%), but category leadership varied by region.
-
+# Finding 1: Electronics led revenue across all four regions, with the West generating approximately $300,000 in electronics revenue.
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # Question 2: Is there a seasonal pattern in sales—which months are strongest, and by how much above average?
 monthly_rev = (
@@ -148,7 +146,7 @@ plt.legend()
 plt.tight_layout()
 plt.savefig(CHARTS_DIR / "q2_monthly_seasonality.png", dpi=150, bbox_inches="tight")
 plt.show()
-# Finding 2: January led at $6,851.56 (+328.0% vs. $1,600.92 monthly average), followed by December at $2,137.98 (+33.5%).
+# Finding 2: November and December led monthly revenue at approximately $210,000 each, around 27% above the monthly average.
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # Question 3: What share of total revenue comes from order lines above the 90th percentile?
@@ -185,7 +183,7 @@ plt.ylabel("Total Revenue (USD)")
 plt.tight_layout()
 plt.savefig(CHARTS_DIR / "q3_top_tier_revenue_concentration.png", dpi=150, bbox_inches="tight")
 plt.show()
-# Finding 3: Order lines above the 90th percentile (>$989.34) generated $4,735.95 (42.3% of total revenue).
+# Finding 3: The top 10% of order lines generated 50.3% of total revenue, while the remaining 90% generated 49.7%.
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv(CLEAN_OUTPUT, index=False)

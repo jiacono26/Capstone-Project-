@@ -1,19 +1,11 @@
-# Capstone-Project-
 https://www.youtube.com/watch?v=dXw80ZfVcd0
-Retail Store Sales Analysis – Capstone Project
+# Retail Store Sales Analysis – Capstone Project
+**Jacob Iacono | ISM 2411**
 
-Jacob Iacono | ISM 2411
+This project analyzes retail sales data to answer questions about category revenue, seasonality, and revenue concentration.
+Requires Python 3 and the `pandas`, `numpy`, `matplotlib`, and `seaborn` packages.
+Install dependencies with `python3 -m pip install pandas numpy matplotlib seaborn`.
+From the repository root, run `python3 capstone_retail_analysis.py`; it reads `data/capstone_retail.csv`.
+The script saves the three visualizations in `charts/` and cleaned output in `data/clean_data.csv`.
 
-This project analyzes retail sales data using Python to identify business trends, evaluate performance, and provide recommendations based on the findings.
-
-How to Run the Code?
-
-Download the repository and open the project folder in Visual Studio Code.
-
-Install the required packages using pip3 install pandas numpy matplotlib seaborn.
-
-Make sure capstone_retail.csv is located inside the data folder.
-
-Run the program using python3 capstone_retail_analysis.py in the terminal.
-
-View the generated visualizations in the charts folder and review the PDF report for the findings and business recommendations.
+**Submission note:** `Retail_Capstone_Report.pdf` is not currently in the repository and must be uploaded manually.
