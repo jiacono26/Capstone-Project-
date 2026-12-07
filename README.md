@@ -10,4 +10,4 @@ The script reads `data/capstone_retail.csv`, writes cleaned data to `data/clean_
 
 ## Report status
 
-`Retail_Capstone_Report.pdf` is present and uses standard US Letter pages, but its results do not match the repository data. The report states 30 clean order lines and $11,206.42 in revenue; the script produces 4,698 clean rows and $1,997,498.56. Reconcile the report's findings with the current dataset before submission.
+The report's metrics and charts match the current dataset and analysis. Monthly peaks describe 2025 only and do not establish recurring seasonality.
