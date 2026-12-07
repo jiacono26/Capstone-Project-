@@ -123,7 +123,7 @@ plt.legend(title="Product Category", bbox_to_anchor=(1.02, 1), loc="upper left")
 plt.tight_layout()
 plt.savefig(CHARTS_DIR / "q1_revenue_by_category_region.png", dpi=150, bbox_inches="tight")
 plt.show()
-# Finding 1: Electronics led revenue across all four regions, with the West generating approximately $300,000 in electronics revenue.
+# Finding 1: Electronics led revenue in all four regions; the West generated $301,283.68 in electronics revenue.
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # Question 2: Is there a seasonal pattern in sales—which months are strongest, and by how much above average?
 monthly_rev = (
@@ -146,7 +146,7 @@ plt.legend()
 plt.tight_layout()
 plt.savefig(CHARTS_DIR / "q2_monthly_seasonality.png", dpi=150, bbox_inches="tight")
 plt.show()
-# Finding 2: November and December led monthly revenue at approximately $210,000 each, around 27% above the monthly average.
+# Finding 2: November ($214,346.35) and December ($213,736.33) led monthly revenue, 28.8% and 28.4% above the $166,458.21 monthly average.
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # Question 3: What share of total revenue comes from order lines above the 90th percentile?
